@@ -1,4 +1,4 @@
-name: Build Barber SAEED APK
+name: Build BARBER SAEED APK
 
 on:
   workflow_dispatch:
@@ -9,13 +9,14 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract project
-        run: unzip -q BARBER_SAEED_ready_for_github_FIXED.zip -d project
+      - name: Extract BARBER SAEED 2.5 source
+        run: |
+          unzip -q BARBER_SAEED_v2_5_github_root.zip -d project
+          test -f project/mobile/pubspec.yaml
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -30,15 +31,21 @@ jobs:
 
       - name: Generate Android project
         working-directory: project/mobile
-        run: flutter create --platforms=android .
-    
-      - name: Build APK
+        run: flutter create --platforms=android --project-name barber_saeed .
+
+      - name: Build release APK
         working-directory: project/mobile
+        env:
+          BARBER_API_BASE_URL: ${{ secrets.BARBER_API_BASE_URL }}
         run: |
           flutter pub get
-          flutter build apk --release
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+          flutter build apk --release --dart-define=API_BASE_URL="$BARBER_API_BASE_URL"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BARBER-SAEED-APK
+          name: BARBER-SAEED-v2.5-APK
           path: project/mobile/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
