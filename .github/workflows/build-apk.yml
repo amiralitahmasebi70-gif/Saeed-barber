@@ -15,7 +15,7 @@ jobs:
 
       - name: Extract BARBER SAEED 2.5 source
         run: |
-          unzip -q BARBER_SAEED_v2_5_github_root.zip -d project
+          unzip -q BARBER_SAEED_v2_5_github_root_FIXED.zip -d project
           test -f project/mobile/pubspec.yaml
 
       - name: Setup Java
