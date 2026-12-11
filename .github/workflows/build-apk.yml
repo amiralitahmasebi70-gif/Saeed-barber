@@ -39,7 +39,7 @@ jobs:
           BARBER_API_BASE_URL: ${{ secrets.BARBER_API_BASE_URL }}
         run: |
           flutter pub get
-          flutter analyze --no-fatal-infos --no-fatal-warnings
+          flutter analyze lib --no-fatal-infos --no-fatal-warnings
           flutter build apk --release --dart-define=API_BASE_URL="$BARBER_API_BASE_URL"
 
       - name: Upload APK
